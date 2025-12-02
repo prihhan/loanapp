@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { faker } from '@faker-js/faker';
 
 test('Verify application is opening with all fields', async ({ page }) => {
   await page.goto('https://loan-app.tallinn-learning.ee/small-loan');
@@ -25,7 +26,7 @@ test ('Apply for a loan. end 2 end scenario', async ({ page }) => {
     await page.goto('https://loan-app.tallinn-learning.ee/small-loan');
     await page.getByTestId('id-small-loan-calculator-field-apply').click();
     await expect (page.getByTestId('login-popup-continue-button')).toBeDisabled();
-    await page.getByTestId('login-popup-username-input').fill('test');
+    await page.getByTestId('login-popup-username-input').fill(faker.internet.username());
     await page.getByTestId('login-popup-password-input').fill('1234');
     await page.getByTestId('login-popup-continue-button').click();
     await expect(page.getByTestId('final-page-full-name')).toBeVisible();
